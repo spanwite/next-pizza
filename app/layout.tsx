@@ -1,10 +1,11 @@
-import { Geist_Mono, Nunito_Sans } from "next/font/google"
+import { Nunito, Geist_Mono } from "next/font/google"
 
 import "./globals.css"
 import { ThemeProvider } from "@/components/theme-provider"
 import { cn } from "@/lib/utils"
+import { Header } from "@/components/shared/header"
 
-const nunitoSans = Nunito_Sans({ subsets: ["latin"], variable: "--font-sans" })
+const nunito = Nunito({ subsets: ["latin"], variable: "--font-sans" })
 
 const fontMono = Geist_Mono({
   subsets: ["latin"],
@@ -24,11 +25,14 @@ export default function RootLayout({
         "antialiased",
         fontMono.variable,
         "font-sans",
-        nunitoSans.variable
+        nunito.variable
       )}
     >
       <body>
-        <ThemeProvider>{children}</ThemeProvider>
+        <ThemeProvider>
+          <Header />
+          {children}
+        </ThemeProvider>
       </body>
     </html>
   )
