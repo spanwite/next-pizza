@@ -3,7 +3,7 @@ import { Nunito, Geist_Mono } from "next/font/google"
 import "./globals.css"
 import { ThemeProvider } from "@/components/theme-provider"
 import { cn } from "@/lib/utils"
-import { Header } from "@/components/shared/header"
+import { Header } from "../components/layout/header"
 
 const nunito = Nunito({ subsets: ["latin"], variable: "--font-sans" })
 
@@ -31,7 +31,7 @@ export default function RootLayout({
       <body>
         <ThemeProvider>
           <Header />
-          {children}
+          <main className="container mx-auto px-4 py-10">{children}</main>
         </ThemeProvider>
       </body>
     </html>

@@ -6,7 +6,7 @@ import { InputGroup, InputGroupAddon, InputGroupInput } from "../ui/input-group"
 
 export function Header() {
   return (
-    <header className="sticky z-10 h-(--header-height) border-b border-input bg-background">
+    <header className="sticky top-0 z-10 h-(--header-height) border-b border-input bg-background">
       <div className="container mx-auto flex h-full items-center justify-between gap-3 px-4">
         <Logo />
         <SearchInput />
