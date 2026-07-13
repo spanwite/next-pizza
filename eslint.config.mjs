@@ -3,6 +3,7 @@ import nextVitals from "eslint-config-next/core-web-vitals"
 import nextTs from "eslint-config-next/typescript"
 import eslintConfigPrettier from "eslint-config-prettier/flat"
 import unusedImports from "eslint-plugin-unused-imports"
+import "eslint-plugin-only-warn"
 
 const eslintConfig = defineConfig([
   ...nextVitals,
