@@ -11,6 +11,16 @@ export type Ingredient = {
 
 export type DoughType = "thin" | "traditional"
 
+export type Product = {
+  id: string
+  name: string
+  price: number
+  image: string
+  description?: string
+  isNew?: boolean
+  isCustomizable?: boolean
+}
+
 export type Pizza = {
   id: string
   name: string

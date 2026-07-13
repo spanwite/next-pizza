@@ -5,7 +5,6 @@ import { useSearchParams } from "next/navigation"
 import { Sorting } from "@/components/layout/sorting"
 import { Categories } from "@/components/layout/categories"
 import { Sidebar } from "@/components/sidebar"
-import { PizzaGrid } from "@/components/pizza-grid"
 import { pizzas } from "@/lib/mock-data"
 import { filterPizzas } from "@/lib/filter-pizzas"
 import type { FilterState } from "@/types"
@@ -14,6 +13,7 @@ import { Button } from "@/components/ui/button"
 import { SidebarContent } from "@/components/sidebar-content"
 import { SlidersHorizontal } from "lucide-react"
 import { Badge } from "@/components/ui/badge"
+import { ProductGrid } from "@/components/data/product-grid"
 
 const DEFAULT_FILTERS: FilterState = {
   priceFrom: "",
@@ -80,23 +80,25 @@ export default function Page() {
           <div className="flex items-center gap-4">
             {/* Mobile filter button - shown only on mobile */}
             <Sheet open={sheetOpen} onOpenChange={setSheetOpen}>
-              <SheetTrigger>
-                <Button
-                  variant="outline"
-                  size="icon"
-                  className="relative md:hidden"
-                >
-                  <SlidersHorizontal className="h-4 w-4" />
-                  {activeFilterCount > 0 && (
-                    <Badge
-                      variant="destructive"
-                      className="absolute -top-2 -right-2 flex h-5 w-5 items-center justify-center p-0 text-xs"
-                    >
-                      {activeFilterCount}
-                    </Badge>
-                  )}
-                </Button>
-              </SheetTrigger>
+              <SheetTrigger
+                render={
+                  <Button
+                    variant="outline"
+                    size="icon"
+                    className="relative md:hidden"
+                  >
+                    <SlidersHorizontal className="h-4 w-4" />
+                    {activeFilterCount > 0 && (
+                      <Badge
+                        variant="destructive"
+                        className="absolute -top-2 -right-2 flex h-5 w-5 items-center justify-center p-0 text-xs"
+                      >
+                        {activeFilterCount}
+                      </Badge>
+                    )}
+                  </Button>
+                }
+              />
               <SheetContent side="left" className="w-80 overflow-y-auto">
                 <SidebarContent
                   onApply={handleSheetClose}
@@ -111,7 +113,8 @@ export default function Page() {
         </div>
 
         {/* Pizza grid with filtered pizzas */}
-        <PizzaGrid pizzas={filteredPizzas} />
+        <h2 className="mb-4 text-2xl font-bold">Пиццы</h2>
+        <ProductGrid products={filteredPizzas} />
       </main>
     </div>
   )

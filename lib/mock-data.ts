@@ -24,7 +24,8 @@ export const pizzas: Pizza[] = [
     id: "margherita",
     name: "Маргарита",
     price: 450,
-    image: "/pizzas/margherita.jpg",
+    image:
+      "https://media.dodostatic.net/image/r:1875x1875/019ca92fe44576158469832f69b1279e.webp",
     ingredients: ["tomato", "mozzarella", "basil"],
     doughType: "thin",
     isNew: false,

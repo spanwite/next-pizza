@@ -1,13 +1,9 @@
-import type { Pizza } from "@/types"
-import { PizzaCard } from "@/components/pizza-card"
 import { Button } from "@/components/ui/button"
+import { Product } from "@/types"
+import { ProductCard } from "./product-card"
 
-interface PizzaGridProps {
-  pizzas: Pizza[]
-}
-
-export function PizzaGrid({ pizzas }: PizzaGridProps) {
-  if (pizzas.length === 0) {
+export function ProductGrid({ products }: { products: Product[] }) {
+  if (products.length === 0) {
     return (
       <div className="flex h-64 flex-col items-center justify-center gap-4">
         <p className="text-lg text-muted-foreground">
@@ -28,8 +24,8 @@ export function PizzaGrid({ pizzas }: PizzaGridProps) {
 
   return (
     <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-      {pizzas.map((pizza) => (
-        <PizzaCard key={pizza.id} pizza={pizza} />
+      {products.map((item) => (
+        <ProductCard key={item.id} product={item} />
       ))}
     </div>
   )
