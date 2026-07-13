@@ -8,6 +8,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select"
+import { formSearchParamsUrl } from "@/lib/utils"
 import { useSearchParams, useRouter } from "next/navigation"
 import { useCallback } from "react"
 
@@ -17,19 +18,18 @@ const items = [
   { label: "По цене", value: "price" },
 ]
 
-export function Sorting() {
+export function PizzaSorting() {
   const searchParams = useSearchParams()
   const router = useRouter()
 
   const handleSortChange = useCallback(
     (value: string | null) => {
-      const params = new URLSearchParams(searchParams.toString())
-      if (value) {
-        params.set("sort", value)
-      } else {
-        params.delete("sort")
-      }
-      router.push(`/?${params.toString()}`)
+      const url = formSearchParamsUrl({
+        name: "sort",
+        value,
+        searchParams,
+      })
+      router.push(url)
     },
     [searchParams, router]
   )

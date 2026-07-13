@@ -1,18 +1,37 @@
-import { Sorting } from "@/components/layout/sorting"
-import { Categories } from "@/components/layout/categories"
-import { Suspense } from "react"
+import { ProductGrid } from "@/components/data/product-grid"
+import { Navbar } from "@/components/layout/navbar"
+import { Sidebar } from "@/components/layout/sidebar"
+import { pizzas } from "@/lib/mock-data"
+import Link from "next/link"
+
+const sections = [
+  { id: "pizzas", title: "Пиццы" },
+  { id: "combos", title: "Комбо" },
+  { id: "snacks", title: "Закуски" },
+  { id: "drinks", title: "Напитки" },
+  { id: "desserts", title: "Десерты" },
+  { id: "sauses", title: "Соусы" },
+]
 
 export default function Page() {
   return (
-    <div>
-      <div className="sticky top-[calc(var(--header-height)+1rem)] z-10 flex items-center justify-between gap-4 bg-background">
-        <Suspense fallback={<div>Loading...</div>}>
-          <Categories />
-        </Suspense>
-        <Suspense fallback={<div>Loading...</div>}>
-          <Sorting />
-        </Suspense>
-      </div>
+    <div className="container mx-auto flex gap-6 px-4 py-4">
+      <Sidebar />
+
+      <main className="flex-1">
+        <Navbar />
+
+        <div className="space-y-10 *:scroll-mt-44">
+          {sections.map((section) => (
+            <section key={section.id} id={section.id}>
+              <h2 className="mb-4 text-2xl font-bold">
+                <Link href={`#${section.id}`}>{section.title}</Link>
+              </h2>
+              <ProductGrid products={pizzas} />
+            </section>
+          ))}
+        </div>
+      </main>
     </div>
   )
 }

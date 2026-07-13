@@ -31,7 +31,7 @@ export default function RootLayout({
       <body>
         <ThemeProvider>
           <Header />
-          <main className="container mx-auto px-4 py-10">{children}</main>
+          {children}
         </ThemeProvider>
       </body>
     </html>
