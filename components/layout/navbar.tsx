@@ -50,7 +50,7 @@ export function Navbar() {
   }
 
   return (
-    <header className="sticky top-[calc(var(--header-height)+1rem)] z-10 mb-6 flex items-center justify-between gap-4 bg-background">
+    <header className="sticky top-[calc(var(--header-height)+1rem)] z-10 mb-6 flex items-center justify-between gap-4 bg-background p-1">
       <Suspense fallback={<div>Loading...</div>}>
         <NavMenu />
       </Suspense>

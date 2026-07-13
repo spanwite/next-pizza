@@ -1,24 +1,36 @@
-"use client"
-
 import { ProductGrid } from "@/components/data/product-grid"
 import { Navbar } from "@/components/layout/navbar"
 import { Sidebar } from "@/components/layout/sidebar"
 import { pizzas } from "@/lib/mock-data"
+import Link from "next/link"
+
+const sections = [
+  { id: "pizzas", title: "Пиццы" },
+  { id: "combos", title: "Комбо" },
+  { id: "snacks", title: "Закуски" },
+  { id: "drinks", title: "Напитки" },
+  { id: "desserts", title: "Десерты" },
+  { id: "sauses", title: "Соусы" },
+]
 
 export default function Page() {
   return (
     <div className="container mx-auto flex gap-6 px-4 py-4">
-      {/* Sidebar - hidden on mobile */}
       <Sidebar />
 
-      {/* Main content */}
       <main className="flex-1">
-        {/* Sticky header with categories and sorting */}
         <Navbar />
 
-        {/* Pizza grid with filtered pizzas */}
-        <h2 className="mb-4 text-2xl font-bold">Пиццы</h2>
-        <ProductGrid products={pizzas} />
+        <div className="space-y-10 *:scroll-mt-44">
+          {sections.map((section) => (
+            <section key={section.id} id={section.id}>
+              <h2 className="mb-4 text-2xl font-bold">
+                <Link href={`#${section.id}`}>{section.title}</Link>
+              </h2>
+              <ProductGrid products={pizzas} />
+            </section>
+          ))}
+        </div>
       </main>
     </div>
   )

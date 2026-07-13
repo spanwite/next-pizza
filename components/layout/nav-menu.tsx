@@ -8,29 +8,28 @@ import {
   NavigationMenuList,
 } from "../ui/navigation-menu"
 import Link from "next/link"
-import { useSearchParams } from "next/navigation"
+import { usePathname, useSearchParams } from "next/navigation"
+import { useHash } from "@/hooks/useHash"
 
 const items = [
-  { title: "Все", value: null },
-  { title: "Мясные", value: "meat" },
-  { title: "Острые", value: "spicy" },
-  { title: "Сладкие", value: "sweet" },
-  { title: "Вегетарианские", value: "vegetarian" },
-  { title: "С курицей", value: "chicken" },
+  { title: "Пиццы", value: "pizzas" },
+  { title: "Комбо", value: "combos" },
+  { title: "Закуски", value: "snacks" },
+  { title: "Напитки", value: "drinks" },
+  { title: "Десерты", value: "desserts" },
+  { title: "Соусы", value: "sauses" },
 ]
 
 export function NavMenu() {
-  const searchParams = useSearchParams()
-  const currentCategory = searchParams.get("category")
+  const hash = useHash()
+  console.log("🚀 hash:", hash)
 
   return (
     <NavigationMenu>
       <NavigationMenuList className="flex-wrap justify-start max-sm:hidden">
         {items.map((item) => {
-          const href = item.value ? `/?category=${item.value}` : "/"
-          const isActive = item.value
-            ? currentCategory === item.value
-            : !currentCategory
+          const href = `#${item.value}`
+          const isActive = hash === href
 
           return (
             <NavigationMenuItem key={item.title}>
@@ -38,7 +37,11 @@ export function NavMenu() {
                 render={
                   <Link
                     href={href}
-                    className={cn(isActive && "font-bold", "whitespace-nowrap")}
+                    data-active={isActive ? true : undefined}
+                    className={cn(
+                      "data-[active=true]:font-bold",
+                      "whitespace-nowrap"
+                    )}
                   >
                     {item.title}
                   </Link>

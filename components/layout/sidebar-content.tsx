@@ -10,6 +10,7 @@ import { CustomPizzaFilter } from "@/components/filters/custom-pizza-filter"
 import { Button } from "@/components/ui/button"
 import { Separator } from "@/components/ui/separator"
 import type { FilterState } from "@/types"
+import { formSearchParamsUrl } from "@/lib/utils"
 
 const DEFAULT_FILTERS: FilterState = {
   priceFrom: "",
@@ -59,16 +60,17 @@ export function SidebarContent({ onApply, onReset }: SidebarContentProps) {
   const handleApply = () => {
     if (hasPriceError()) return
 
-    const params = new URLSearchParams()
-    if (filters.priceFrom) params.set("priceFrom", filters.priceFrom)
-    if (filters.priceTo) params.set("priceTo", filters.priceTo)
+    const searchParams = new URLSearchParams()
+    if (filters.priceFrom) searchParams.set("priceFrom", filters.priceFrom)
+    if (filters.priceTo) searchParams.set("priceTo", filters.priceTo)
     if (filters.ingredients.length > 0)
-      params.set("ingredients", filters.ingredients.join(","))
-    if (filters.doughType) params.set("doughType", filters.doughType)
-    if (filters.onlyNew) params.set("onlyNew", "true")
-    if (filters.onlyCustomizable) params.set("onlyCustomizable", "true")
+      searchParams.set("ingredients", filters.ingredients.join(","))
+    if (filters.doughType) searchParams.set("doughType", filters.doughType)
+    if (filters.onlyNew) searchParams.set("onlyNew", "true")
+    if (filters.onlyCustomizable) searchParams.set("onlyCustomizable", "true")
 
-    const newUrl = window.location.pathname + "?" + params.toString()
+    const newUrl = formSearchParamsUrl({ searchParams })
+
     window.history.pushState({}, "", newUrl)
     window.dispatchEvent(new PopStateEvent("popstate"))
     onApply?.()
