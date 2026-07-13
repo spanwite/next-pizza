@@ -1,5 +1,6 @@
 "use client"
 
+import { cn } from "@/lib/utils"
 import {
   NavigationMenu,
   NavigationMenuItem,
@@ -18,13 +19,13 @@ const items = [
   { title: "С курицей", value: "chicken" },
 ]
 
-export function Categories() {
+export function NavMenu() {
   const searchParams = useSearchParams()
   const currentCategory = searchParams.get("category")
 
   return (
     <NavigationMenu>
-      <NavigationMenuList>
+      <NavigationMenuList className="flex-wrap justify-start max-sm:hidden">
         {items.map((item) => {
           const href = item.value ? `/?category=${item.value}` : "/"
           const isActive = item.value
@@ -35,7 +36,10 @@ export function Categories() {
             <NavigationMenuItem key={item.title}>
               <NavigationMenuLink
                 render={
-                  <Link href={href} className={isActive ? "font-bold" : ""}>
+                  <Link
+                    href={href}
+                    className={cn(isActive && "font-bold", "whitespace-nowrap")}
+                  >
                     {item.title}
                   </Link>
                 }
