@@ -10,12 +10,15 @@
     "lint": "eslint",
     "lint:fix": "eslint --fix",
     "format": "prettier --write",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "contract:emit": "prisma-next contract emit"
   },
   "dependencies": {
     "@base-ui/react": "^1.6.0",
+    "@prisma-next/postgres": "^0.14.0",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
+    "dotenv": "^17.4.2",
     "lucide-react": "^1.23.0",
     "next": "16.2.6",
     "next-themes": "^0.4.6",
@@ -38,6 +41,7 @@
     "lint-staged": "^17.0.8",
     "prettier": "3.9.4",
     "prettier-plugin-tailwindcss": "^0.8.0",
+    "prisma-next": "^0.14.0",
     "tailwindcss": "^4",
     "typescript": "^5"
   }
