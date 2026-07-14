@@ -1,21 +1,40 @@
 // use prisma-next
 
 model User {
-  id        Int      @id @default(autoincrement())
-  email     String   @unique
-  username  String?
-  name      String?
-  posts     Post[]
+  id    Int    @id @default(autoincrement())
+  name  String?
+  email String @unique
   createdAt DateTime @default(now())
   updatedAt temporal.updatedAt()
 }
 
-model Post {
-  id        Int      @id @default(autoincrement())
-  title     String
-  content   String?
-  author    User     @relation(fields: [authorId], references: [id])
-  authorId  Int
+model Ingredient {
+  id String @id
+  name String
+  pizzas PizzaIngredient[]
   createdAt DateTime @default(now())
   updatedAt temporal.updatedAt()
+}
+
+model Pizza {
+  id String @id
+  name String
+  price Int
+  image String
+  doughType String
+  isNew Boolean?
+  isCustomizable Boolean?
+  description String?
+  ingredients PizzaIngredient[]
+  createdAt DateTime @default(now())
+  updatedAt temporal.updatedAt()
+}
+
+model PizzaIngredient {
+  pizza Pizza @relation(fields: [pizzaId], references: [id])
+  pizzaId String
+  ingredient Ingredient @relation(fields: [ingredientId], references: [id])
+  ingredientId String
+  
+  @@id([pizzaId, ingredientId])
 }
