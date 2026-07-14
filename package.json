@@ -3,6 +3,7 @@
   "version": "0.0.1",
   "type": "module",
   "private": true,
+  "packageManager": "pnpm@10.16.1",
   "scripts": {
     "dev": "next dev",
     "build": "next build",
@@ -11,7 +12,15 @@
     "lint:fix": "eslint --fix",
     "format": "prettier --write",
     "typecheck": "tsc --noEmit",
-    "contract:emit": "prisma-next contract emit"
+    "contract:emit": "prisma-next contract emit",
+    "db:init": "prisma-next db init",
+    "db:update": "prisma-next db update",
+    "db:verify": "prisma-next db verify",
+    "db:seed": "tsx prisma/seed.ts",
+    "migration:plan": "prisma-next migration plan",
+    "migrate": "prisma-next migrate",
+    "migration:status": "prisma-next migration status",
+    "migration:show": "prisma-next migration show"
   },
   "dependencies": {
     "@base-ui/react": "^1.6.0",
