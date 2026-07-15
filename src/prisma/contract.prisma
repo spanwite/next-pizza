@@ -126,17 +126,23 @@ model VerificationCode {
 }
 
 enum VerificationCodeStatus {
+  @@type("pg/int@1")
+
   pending
   verified
   expired
 }
 
 enum UserRole {
+  @@type("pg/int@1")
+
   user
   admin
 }
 
 enum OrderStatus {
+  @@type("pg/int@1")
+
   pending
   processing
   completed
