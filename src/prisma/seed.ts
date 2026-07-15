@@ -2,159 +2,232 @@ import 'dotenv/config';
 import { db } from './db';
 
 const ingredients = [
-  { id: "cheese", name: "Сыр" },
-  { id: "mozzarella", name: "Моцарелла" },
-  { id: "parmesan", name: "Пармезан" },
-  { id: "tomato", name: "Томатный соус" },
-  { id: "cream", name: "Сливочный соус" },
-  { id: "pepperoni", name: "Пепперони" },
-  { id: "ham", name: "Ветчина" },
-  { id: "bacon", name: "Бекон" },
-  { id: "mushrooms", name: "Шампиньоны" },
-  { id: "olives", name: "Оливки" },
-  { id: "onion", name: "Лук" },
-  { id: "pepper", name: "Сладкий перец" },
-  { id: "pineapple", name: "Ананас" },
-  { id: "shrimp", name: "Креветки" },
-  { id: "basil", name: "Базилик" },
-  { id: "garlic", name: "Чеснок" },
+  { name: "Сыр" },
+  { name: "Моцарелла" },
+  { name: "Пармезан" },
+  { name: "Томатный соус" },
+  { name: "Сливочный соус" },
+  { name: "Пепперони" },
+  { name: "Ветчина" },
+  { name: "Бекон" },
+  { name: "Шампиньоны" },
+  { name: "Оливки" },
+  { name: "Лук" },
+  { name: "Сладкий перец" },
+  { name: "Ананас" },
+  { name: "Креветки" },
+  { name: "Базилик" },
+  { name: "Чеснок" },
 ]
 
-const pizzas = [
+const categories = [
+  { name: "Пицца" },
+  { name: "Напитки" },
+  { name: "Закуски" },
+]
+
+const products = [
   {
-    id: "margherita",
     name: "Маргарита",
-    price: 450,
     image: "https://media.dodostatic.net/image/r:1875x1875/019ca92fe44576158469832f69b1279e.webp",
-    doughType: "thin",
     isNew: false,
     isCustomizable: true,
     description: "Классическая пицца с томатным соусом и моцареллой",
-    ingredientIds: ["tomato", "mozzarella", "basil"],
+    categoryName: "Пицца",
+    ingredientNames: ["Томатный соус", "Моцарелла", "Базилик"],
+    items: [
+      { price: 450, doughType: "thin", diameter: 30 },
+      { price: 550, doughType: "thin", diameter: 35 },
+      { price: 650, doughType: "thick", diameter: 30 },
+      { price: 750, doughType: "thick", diameter: 35 },
+    ],
   },
   {
-    id: "pepperoni",
     name: "Пепперони",
-    price: 550,
-    image: "/pizzas/pepperoni.jpg",
-    doughType: "thin",
+    image: "https://media.dodostatic.net/image/r:584x584/0198bf39dda97082912be8d1f3f2b233.webp",
     isNew: false,
     isCustomizable: true,
-    ingredientIds: ["tomato", "mozzarella", "pepperoni"],
+    categoryName: "Пицца",
+    ingredientNames: ["Томатный соус", "Моцарелла", "Пепперони"],
+    items: [
+      { price: 550, doughType: "thin", diameter: 30 },
+      { price: 650, doughType: "thin", diameter: 35 },
+      { price: 750, doughType: "thick", diameter: 30 },
+      { price: 850, doughType: "thick", diameter: 35 },
+    ],
   },
   {
-    id: "four-cheese",
     name: "Четыре сыра",
-    price: 650,
-    image: "/pizzas/four-cheese.jpg",
-    doughType: "traditional",
+    image: "https://media.dodostatic.net/image/r:584x584/0198bf40eb1171aabe90b1b3ce07c0c5.webp",
     isNew: false,
     isCustomizable: true,
-    ingredientIds: ["mozzarella", "parmesan", "cheese"],
+    categoryName: "Пицца",
+    ingredientNames: ["Моцарелла", "Пармезан", "Сыр"],
+    items: [
+      { price: 650, doughType: "thick", diameter: 30 },
+      { price: 750, doughType: "thick", diameter: 35 },
+    ],
   },
   {
-    id: "hawaiian",
     name: "Гавайская",
-    price: 600,
-    image: "/pizzas/hawaiian.jpg",
-    doughType: "traditional",
+    image: "https://media.dodostatic.net/image/r:584x584/0198bf530345746e98039478001d5108.webp",
     isNew: false,
     isCustomizable: true,
-    ingredientIds: ["tomato", "mozzarella", "ham", "pineapple"],
+    categoryName: "Пицца",
+    ingredientNames: ["Томатный соус", "Моцарелла", "Ветчина", "Ананас"],
+    items: [
+      { price: 600, doughType: "thick", diameter: 30 },
+      { price: 700, doughType: "thick", diameter: 35 },
+      { price: 650, doughType: "thin", diameter: 30 },
+      { price: 750, doughType: "thin", diameter: 35 },
+    ],
   },
   {
-    id: "bbq-bacon",
     name: "Барбекю с беконом",
-    price: 680,
-    image: "/pizzas/bbq-bacon.jpg",
-    doughType: "traditional",
+    image: "https://media.dodostatic.net/image/r:584x584/0198bf2cc87a79baa946c53b634615f4.webp",
     isNew: true,
     isCustomizable: true,
-    ingredientIds: ["cream", "mozzarella", "bacon", "onion"],
+    categoryName: "Пицца",
+    ingredientNames: ["Сливочный соус", "Моцарелла", "Бекон", "Лук"],
+    items: [
+      { price: 680, doughType: "thick", diameter: 30 },
+      { price: 780, doughType: "thick", diameter: 35 },
+    ],
   },
   {
-    id: "mushroom",
     name: "Грибная",
-    price: 520,
-    image: "/pizzas/mushroom.jpg",
-    doughType: "thin",
+    image: "https://media.dodostatic.net/image/r:584x584/019d393af27672229e382b37b1988f6c.webp",
     isNew: false,
     isCustomizable: true,
-    ingredientIds: ["cream", "mozzarella", "mushrooms", "garlic"],
+    categoryName: "Пицца",
+    ingredientNames: ["Сливочный соус", "Моцарелла", "Шампиньоны", "Чеснок"],
+    items: [
+      { price: 520, doughType: "thin", diameter: 30 },
+      { price: 620, doughType: "thin", diameter: 35 },
+    ],
   },
   {
-    id: "seafood",
     name: "Морская",
-    price: 750,
-    image: "/pizzas/seafood.jpg",
-    doughType: "thin",
+    image: "https://media.dodostatic.net/image/r:584x584/019d393af27672229e382b37b1988f6c.webp",
     isNew: true,
     isCustomizable: false,
-    ingredientIds: ["cream", "mozzarella", "shrimp"],
+    categoryName: "Пицца",
+    ingredientNames: ["Сливочный соус", "Моцарелла", "Креветки"],
+    items: [
+      { price: 750, doughType: "thin", diameter: 30 },
+      { price: 850, doughType: "thin", diameter: 35 },
+    ],
   },
   {
-    id: "veggie",
     name: "Вегетарианская",
-    price: 580,
-    image: "/pizzas/veggie.jpg",
-    doughType: "traditional",
+    image: "https://media.dodostatic.net/image/r:584x584/019d393af27672229e382b37b1988f6c.webp",
     isNew: false,
     isCustomizable: true,
-    ingredientIds: ["tomato", "mozzarella", "pepper", "olives", "onion", "basil"],
+    categoryName: "Пицца",
+    ingredientNames: ["Томатный соус", "Моцарелла", "Сладкий перец", "Оливки", "Лук", "Базилик"],
+    items: [
+      { price: 580, doughType: "thick", diameter: 30 },
+      { price: 680, doughType: "thick", diameter: 35 },
+    ],
   },
   {
-    id: "meat",
     name: "Мясная",
-    price: 700,
-    image: "/pizzas/meat.jpg",
-    doughType: "traditional",
+    image: "https://media.dodostatic.net/image/r:584x584/0198bf39dda97082912be8d1f3f2b233.webp",
     isNew: true,
     isCustomizable: false,
-    ingredientIds: ["tomato", "mozzarella", "pepperoni", "ham", "bacon"],
+    categoryName: "Пицца",
+    ingredientNames: ["Томатный соус", "Моцарелла", "Пепперони", "Ветчина", "Бекон"],
+    items: [
+      { price: 700, doughType: "thick", diameter: 30 },
+      { price: 800, doughType: "thick", diameter: 35 },
+    ],
   },
   {
-    id: "truffle",
     name: "Трюфельная",
-    price: 850,
-    image: "/pizzas/truffle.jpg",
-    doughType: "thin",
+    image: "https://media.dodostatic.net/image/r:584x584/019d393af27672229e382b37b1988f6c.webp",
     isNew: true,
     isCustomizable: false,
-    ingredientIds: ["cream", "mozzarella", "mushrooms", "garlic"],
+    categoryName: "Пицца",
+    ingredientNames: ["Сливочный соус", "Моцарелла", "Шампиньоны", "Чеснок"],
+    items: [
+      { price: 850, doughType: "thin", diameter: 30 },
+      { price: 950, doughType: "thin", diameter: 35 },
+    ],
   },
 ]
 
 async function main() {
   console.log("🌱 Starting seed...")
 
-  // Clear existing data - use where({}).delete() syntax
+  // Clear existing data in correct order (respecting foreign keys)
   console.log("🧹 Cleaning up existing data...")
-  await db.orm.public.PizzaIngredient.where({}).deleteAll()
-  await db.orm.public.Pizza.where({}).deleteAll()
   await db.orm.public.Ingredient.where({}).deleteAll()
+  await db.orm.public.ProductIngredient.where({}).deleteAll()
+  await db.orm.public.ProductItem.where({}).deleteAll()
+  await db.orm.public.Product.where({}).deleteAll()
+  await db.orm.public.Category.where({}).deleteAll()
+  await db.orm.public.CartItemIngredient.where({}).deleteAll()
+  await db.orm.public.CartItem.where({}).deleteAll()
+  await db.orm.public.Cart.where({}).deleteAll()
+  await db.orm.public.Order.where({}).deleteAll()
+  await db.orm.public.VerificationCode.where({}).deleteAll()
+  await db.orm.public.User.where({}).deleteAll()
 
   // Seed ingredients
   console.log("📦 Seeding ingredients...")
-  await db.orm.public.Ingredient.createAll(ingredients)
-  console.log(`✅ Created ${ingredients.length} ingredients`)
+  const createdIngredients = await db.orm.public.Ingredient.createAll(ingredients)
+  console.log(`✅ Created ${createdIngredients.length} ingredients`)
 
-  // Seed pizzas and their ingredients
-  console.log("🍕 Seeding pizzas...")
-  for (const pizza of pizzas) {
-    const { ingredientIds, ...pizzaData } = pizza
+  // Seed categories
+  console.log("📂 Seeding categories...")
+  const createdCategories = await db.orm.public.Category.createAll(categories)
+  console.log(`✅ Created ${createdCategories.length} categories`)
 
-    // Create pizza
-    await db.orm.public.Pizza.create(pizzaData)
+  // Create a map for easy lookup
+  const ingredientMap = new Map(createdIngredients.map(ing => [ing.name, ing]))
+  const categoryMap = new Map(createdCategories.map(cat => [cat.name, cat]))
 
-    // Create PizzaIngredient junction records
-    for (const ingredientId of ingredientIds) {
-      await db.orm.public.PizzaIngredient.create({
-        pizzaId: pizza.id,
-        ingredientId: ingredientId,
+  // Seed products with their items and ingredients
+  console.log("🍕 Seeding products...")
+  for (const productData of products) {
+    const { ingredientNames, items, categoryName, ...productInfo } = productData
+
+    // Find category
+    const category = categoryMap.get(categoryName)
+    if (!category) {
+      throw new Error(`Category "${categoryName}" not found`)
+    }
+
+    // Create product
+    const product = await db.orm.public.Product.create({
+      ...productInfo,
+      categoryId: category.id,
+    })
+
+    // Create product ingredients
+    for (const ingredientName of ingredientNames) {
+      const ingredient = ingredientMap.get(ingredientName)
+      if (!ingredient) {
+        throw new Error(`Ingredient "${ingredientName}" not found`)
+      }
+      await db.orm.public.ProductIngredient.create({
+        productId: product.id,
+        ingredientId: ingredient.id,
+      })
+    }
+
+    // Create product items (variants)
+    for (const item of items) {
+      await db.orm.public.ProductItem.create({
+        productId: product.id,
+        price: item.price,
+        doughType: item.doughType as any,
+        diameter: item.diameter,
       })
     }
   }
-  console.log(`✅ Created ${pizzas.length} pizzas with their ingredients`)
+
+  console.log(`✅ Created ${products.length} products with their items and ingredients`)
 
   console.log("✨ Seed completed successfully!")
 }
@@ -166,5 +239,5 @@ main()
     process.exit(1)
   })
   .finally(async () => {
-    await db.runtime().close()
+    await db.close()
   })
