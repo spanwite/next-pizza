@@ -5,7 +5,7 @@ model User {
   cartId Int?
   name  String?
   email String @unique
-  role UserRole @default(user)
+  role UserRole @default(USER)
   createdAt DateTime @default(now())
   updatedAt temporal.updatedAt()
 
@@ -111,7 +111,7 @@ model Order {
   id Int @id @default(autoincrement())
   userId Int
   totalPrice Float
-  status OrderStatus @default(pending)
+  status OrderStatus @default(PENDING)
   paymentId String?
   createdAt DateTime @default(now())
   updatedAt temporal.updatedAt()
@@ -130,38 +130,38 @@ model VerificationCode {
   user User @relation(fields: [userId], references: [id], onDelete: Cascade)
   userId Int
   code String
-  status VerificationCodeStatus @default(pending)
+  status VerificationCodeStatus @default(PENDING)
   expiresAt DateTime
   createdAt DateTime @default(now())
 }
 
 enum VerificationCodeStatus {
-  @@type("pg/int@1")
+  @@type("pg/text@1")
 
-  pending
-  verified
-  expired
+  PENDING = "pending"
+  VERIFIED = "verified"
+  EXPIRED = "expired"
 }
 
 enum UserRole {
-  @@type("pg/int@1")
+  @@type("pg/text@1")
 
-  user
-  admin
+  USER = "user"
+  ADMIN = "admin"
 }
 
 enum OrderStatus {
-  @@type("pg/int@1")
+  @@type("pg/text@1")
 
-  pending
-  processing
-  completed
-  cancelled
+  PENDING = "pending"
+  PROCESSING = "processing"
+  COMPLETED = "completed"
+  CANCELLED = "cancelled"
 }
 
 enum DoughType {
-  @@type("pg/int@1")
+  @@type("pg/text@1")
 
-  thin
-  thick
+  THIN = "thin"
+  THICK = "thick"
 }
