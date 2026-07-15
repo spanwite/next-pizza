@@ -1,6 +1,7 @@
 import { ProductGrid } from "@/components/data/product-grid"
 import { Navbar } from "@/components/layout/navbar"
 import { Sidebar } from "@/components/layout/sidebar"
+import { findProducts } from "@/lib/actions/find-products"
 import { pizzas } from "@/lib/mock-data"
 import Link from "next/link"
 
@@ -13,7 +14,15 @@ const sections = [
   { id: "sauses", title: "Соусы" },
 ]
 
-export default function Page() {
+export default async function Page({
+  searchParams,
+}: {
+  searchParams: Promise<Record<string, string>>
+}) {
+  const { query } = await searchParams
+  const products = await findProducts({ query })
+  console.log("🚀 products:", products);
+
   return (
     <div className="container mx-auto flex gap-6 px-4 py-4">
       <Sidebar />
@@ -27,7 +36,7 @@ export default function Page() {
               <h2 className="mb-4 text-2xl font-bold">
                 <Link href={`#${section.id}`}>{section.title}</Link>
               </h2>
-              <ProductGrid products={pizzas} />
+              <ProductGrid products={products} />
             </section>
           ))}
         </div>
