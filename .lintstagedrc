@@ -1,3 +1,4 @@
 {
-  "*": ["prettier --write", "eslint --fix --quiet"]
+  "src/**/*.{js,ts,tsx}": ["eslint --fix --quiet"],
+  "src/**/*.{js,ts,jsx,tsx,json,css,html}": ["prettier --write"]
 }

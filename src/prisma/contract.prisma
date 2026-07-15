@@ -1,0 +1,187 @@
+// use prisma-next
+
+model User {
+  id    Int    @id @default(autoincrement())
+  cartId Int?
+  name  String?
+  email String @unique
+  role UserRole @default(USER)
+  createdAt DateTime @default(now())
+  updatedAt temporal.updatedAt()
+
+  cart Cart @relation(fields: [cartId], references: [id], onDelete: SetNull)
+  orders Order[]
+  verificationCodes VerificationCode[]
+}
+
+model Account {
+  id Int @id @default(autoincrement())
+  userId Int
+  password String?
+  provider Provider
+  providerAccountId String
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([provider, providerAccountId])
+}
+
+model Category {
+  id Int @id @default(autoincrement())
+  name String @unique
+  createdAt DateTime @default(now())
+  updatedAt temporal.updatedAt()
+
+  products Product[]
+}
+
+model Product {
+  id Int @id @default(autoincrement())
+  categoryId Int?
+  name String
+  image String
+  isNew Boolean?
+  isCustomizable Boolean?
+  description String?
+  isAvailable Boolean @default(true)
+  createdAt DateTime @default(now())
+  updatedAt temporal.updatedAt()
+
+  category Category @relation(fields: [categoryId], references: [id], onDelete: SetNull)
+  productIngredients ProductIngredient[]
+  items ProductItem[]
+}
+
+model ProductItem {
+  id Int @id @default(autoincrement())
+  productId Int
+  price Float
+  doughType DoughType?
+  diameter Int?
+  createdAt DateTime @default(now())
+  updatedAt temporal.updatedAt()
+
+  product Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+  cartItems CartItem[]
+}
+
+model Ingredient {
+  id Int @id @default(autoincrement())
+  name String
+  createdAt DateTime @default(now())
+  updatedAt temporal.updatedAt()
+
+  productIngredients ProductIngredient[]
+  cartItemIngredients CartItemIngredient[]
+}
+
+model ProductIngredient {
+  productId Int
+  ingredientId Int
+
+  product Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+  ingredient Ingredient @relation(fields: [ingredientId], references: [id], onDelete: Cascade)
+
+  @@id([productId, ingredientId])
+}
+
+model CartItemIngredient {
+  cartItemId Int
+  ingredientId Int
+
+  cartItem CartItem @relation(fields: [cartItemId], references: [id], onDelete: Cascade)
+  ingredient Ingredient @relation(fields: [ingredientId], references: [id], onDelete: Cascade)
+
+  @@id([cartItemId, ingredientId])
+}
+
+
+model Cart {
+  id Int @id @default(autoincrement())
+  userId Int
+  createdAt DateTime @default(now())
+  updatedAt temporal.updatedAt()
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  items CartItem[]
+}
+
+model CartItem {
+  id Int @id @default(autoincrement())
+  cartId Int
+  productItemId Int
+  quantity Int @default(1)
+  createdAt DateTime @default(now())
+  updatedAt temporal.updatedAt()
+
+  cart Cart @relation(fields: [cartId], references: [id], onDelete: Cascade)
+  productItem ProductItem @relation(fields: [productItemId], references: [id], onDelete: Cascade)
+  cartItemIngredients CartItemIngredient[]
+}
+
+model Order {
+  id Int @id @default(autoincrement())
+  userId Int
+  totalPrice Float
+  status OrderStatus @default(PENDING)
+  paymentId String?
+  createdAt DateTime @default(now())
+  updatedAt temporal.updatedAt()
+  name String
+  phone String
+  address String
+  email String
+  comment String?
+  items Json
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model VerificationCode {
+  id Int @id @default(autoincrement())
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  userId Int
+  code String
+  status VerificationCodeStatus @default(PENDING)
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+}
+
+enum VerificationCodeStatus {
+  @@type("pg/text@1")
+
+  PENDING = "pending"
+  VERIFIED = "verified"
+  EXPIRED = "expired"
+}
+
+enum UserRole {
+  @@type("pg/text@1")
+
+  USER = "user"
+  ADMIN = "admin"
+}
+
+enum OrderStatus {
+  @@type("pg/text@1")
+
+  PENDING = "pending"
+  PROCESSING = "processing"
+  COMPLETED = "completed"
+  CANCELLED = "cancelled"
+}
+
+enum DoughType {
+  @@type("pg/text@1")
+
+  THIN = "thin"
+  THICK = "thick"
+}
+
+enum Provider {
+  @@type("pg/text@1")
+
+  GOOGLE = "google"
+  GITHUB = "github"
+  CREDENTIALS = "credentials"
+}
