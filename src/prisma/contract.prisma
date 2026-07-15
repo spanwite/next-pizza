@@ -4,7 +4,8 @@ model User {
   id    Int    @id @default(autoincrement())
   name  String?
   email String @unique
-  cart Cart?
+  cart Cart @relation(fields: [cartId], references: [id])
+  cartId Int
   orders Order[]
   role UserRole @default(user)
   verificationCodes VerificationCode[]
@@ -23,9 +24,9 @@ model Category {
 model Ingredient {
   id String @id
   name String
-  products Product[]
-  cartItems CartItem[]
-  orderItems OrderItem[]
+  productIngredients ProductIngredient[]
+  cartItemIngredients CartItemIngredient[]
+  orderItemIngredients OrderItemIngredient[]
   createdAt DateTime @default(now())
   updatedAt temporal.updatedAt()
 }
@@ -37,10 +38,43 @@ model Product {
   isNew Boolean?
   isCustomizable Boolean?
   description String?
-  ingredients Ingredient[]
-  variants ProductVariant[]
+  categoryId String
   createdAt DateTime @default(now())
   updatedAt temporal.updatedAt()
+
+  category Category @relation(fields: [categoryId], references: [id])
+  productIngredients ProductIngredient[]
+  items ProductItem[]
+}
+
+model ProductIngredient {
+  productId String
+  ingredientId String
+
+  product Product @relation(fields: [productId], references: [id])
+  ingredient Ingredient @relation(fields: [ingredientId], references: [id])
+
+  @@id([productId, ingredientId])
+}
+
+model OrderItemIngredient {
+  orderItemId Int
+  ingredientId String
+
+  orderItem OrderItem @relation(fields: [orderItemId], references: [id])
+  ingredient Ingredient @relation(fields: [ingredientId], references: [id])
+
+  @@id([orderItemId, ingredientId])
+}
+
+model CartItemIngredient {
+  cartItemId Int
+  ingredientId String
+
+  cartItem CartItem @relation(fields: [cartItemId], references: [id])
+  ingredient Ingredient @relation(fields: [ingredientId], references: [id])
+
+  @@id([cartItemId, ingredientId])
 }
 
 model ProductItem {
@@ -67,14 +101,15 @@ model Cart {
 
 model CartItem {
   id Int @id @default(autoincrement())
-  cart Cart @relation(fields: [cartId], references: [id])
   cartId Int
-  productItem ProductItem @relation(fields: [productItemId], references: [id])
   productItemId String
   quantity Int @default(1)
-  ingredients Ingredient[]
   createdAt DateTime @default(now())
   updatedAt temporal.updatedAt()
+
+  cart Cart @relation(fields: [cartId], references: [id])
+  productItem ProductItem @relation(fields: [productItemId], references: [id])
+  cartItemIngredients CartItemIngredient[]
 }
 
 model Order {
@@ -110,7 +145,7 @@ model OrderItem {
   productItem ProductItem @relation(fields: [productItemId], references: [id])
   productItemId String
   quantity Int @default(1)
-  ingredients Ingredient[]
+  orderItemIngredients OrderItemIngredient[]
   createdAt DateTime @default(now())
   updatedAt temporal.updatedAt()
 }
