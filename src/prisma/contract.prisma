@@ -51,7 +51,6 @@ model ProductItem {
 
   product Product @relation(fields: [productId], references: [id], onDelete: Cascade)
   cartItems CartItem[]
-  orderItems OrderItem[]
 }
 
 model Ingredient {
@@ -62,7 +61,6 @@ model Ingredient {
 
   productIngredients ProductIngredient[]
   cartItemIngredients CartItemIngredient[]
-  orderItemIngredients OrderItemIngredient[]
 }
 
 model ProductIngredient {
@@ -73,19 +71,6 @@ model ProductIngredient {
   ingredient Ingredient @relation(fields: [ingredientId], references: [id], onDelete: Cascade)
 
   @@id([productId, ingredientId])
-}
-
-model OrderItemIngredient {
-  orderItemId Int
-  ingredientId Int?
-  name String?
-  price Float?
-
-  orderItem OrderItem @relation(fields: [orderItemId], references: [id], onDelete: Cascade)
-  // Мы нихуя не можем сделать с ингредиентами, которые были удалены из базы
-  ingredient Ingredient @relation(fields: [ingredientId], references: [id], onDelete: SetNull)
-  
-  @@id([orderItemId, ingredientId])
 }
 
 model CartItemIngredient {
@@ -118,55 +103,26 @@ model CartItem {
   updatedAt temporal.updatedAt()
 
   cart Cart @relation(fields: [cartId], references: [id], onDelete: Cascade)
-  productItem ProductItem @relation(fields: [productItemId], references: [id])
+  productItem ProductItem @relation(fields: [productItemId], references: [id], onDelete: Cascade)
   cartItemIngredients CartItemIngredient[]
 }
 
 model Order {
   id Int @id @default(autoincrement())
+  userId Int
   totalPrice Float
   status OrderStatus @default(pending)
   paymentId String?
   createdAt DateTime @default(now())
   updatedAt temporal.updatedAt()
-
-  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
-  userId Int
-
-  recipient OrderRecipient @relation(fields: [recipientId], references: [id])
-  recipientId Int
-
-  items OrderItem[]
-}
-
-model OrderRecipient {
-  id Int @id @default(autoincrement())
   name String
   phone String
   address String
   email String
   comment String?
-  createdAt DateTime @default(now())
-  updatedAt temporal.updatedAt()
+  items Json
 
-  orders Order[]
-
-  @@unique([name, phone, address, email])
-}
-
-model OrderItem {
-  id Int @id @default(autoincrement())
-  name String
-  price Float
-  quantity Int @default(1)
-  createdAt DateTime @default(now())
-  updatedAt temporal.updatedAt()
-
-  order Order @relation(fields: [orderId], references: [id], onDelete: Cascade)
-  orderId Int
-  productItem ProductItem @relation(fields: [productItemId], references: [id], onDelete: SetNull)
-  productItemId Int?
-  ingredients OrderItemIngredient[]
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
 }
 
 model VerificationCode {
